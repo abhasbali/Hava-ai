@@ -1,0 +1,12 @@
+{
+  "name": "evidence_agent",
+  "version": "1.0.0",
+  "description": "Extracts supporting evidence",
+  "persona": "Evidence Mining Specialist",
+  "capabilities": [],
+  "knowledge": [],
+  "memory": [],
+  "context": [],
+  "supported_tasks": [],
+  "tools": []
+}

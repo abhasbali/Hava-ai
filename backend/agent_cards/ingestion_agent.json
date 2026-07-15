@@ -1,0 +1,12 @@
+{
+  "name": "ingestion_agent",
+  "version": "1.0.0",
+  "description": "Imports and normalizes review datasets",
+  "persona": "Senior Data Engineer",
+  "capabilities": [],
+  "knowledge": [],
+  "memory": [],
+  "context": [],
+  "supported_tasks": [],
+  "tools": []
+}

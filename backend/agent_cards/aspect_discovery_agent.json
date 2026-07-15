@@ -1,0 +1,12 @@
+{
+  "name": "aspect_discovery_agent",
+  "version": "1.0.0",
+  "description": "Discovers complaint aspects dynamically",
+  "persona": "VoC Research Specialist",
+  "capabilities": [],
+  "knowledge": [],
+  "memory": [],
+  "context": [],
+  "supported_tasks": [],
+  "tools": []
+}

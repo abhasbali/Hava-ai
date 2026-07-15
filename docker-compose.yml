@@ -1,0 +1,215 @@
+version: "3.9"
+
+services:
+  # ==================== Infrastructure ====================
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hava
+      POSTGRES_PASSWORD: hava_secret_2024
+      POSTGRES_DB: hava
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hava"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  neo4j:
+    image: neo4j:5-community
+    environment:
+      NEO4J_AUTH: neo4j/hava_neo4j_2024
+      NEO4J_PLUGINS: '["apoc"]'
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # ==================== Gateway ====================
+  gateway:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+
+  # ==================== Orchestrator ====================
+  orchestrator:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8010:8010"
+    env_file: .env
+    command: uvicorn backend.orchestrator.orchestrator:create_app --factory --host 0.0.0.0 --port 8010
+    depends_on:
+      - gateway
+
+  # ==================== Agents ====================
+  ingestion-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8011:8011"
+    env_file: .env
+    command: uvicorn backend.agents.ingestion.agent:create_app --factory --host 0.0.0.0 --port 8011
+
+  cleaning-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8012:8012"
+    env_file: .env
+    command: uvicorn backend.agents.cleaning.agent:create_app --factory --host 0.0.0.0 --port 8012
+
+  product-resolution-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8013:8013"
+    env_file: .env
+    command: uvicorn backend.agents.product_resolution.agent:create_app --factory --host 0.0.0.0 --port 8013
+
+  aspect-discovery-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8014:8014"
+    env_file: .env
+    command: uvicorn backend.agents.aspect_discovery.agent:create_app --factory --host 0.0.0.0 --port 8014
+
+  sentiment-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8015:8015"
+    env_file: .env
+    command: uvicorn backend.agents.sentiment.agent:create_app --factory --host 0.0.0.0 --port 8015
+
+  evidence-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8016:8016"
+    env_file: .env
+    command: uvicorn backend.agents.evidence.agent:create_app --factory --host 0.0.0.0 --port 8016
+
+  trend-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8017:8017"
+    env_file: .env
+    command: uvicorn backend.agents.trend.agent:create_app --factory --host 0.0.0.0 --port 8017
+
+  root-cause-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8018:8018"
+    env_file: .env
+    command: uvicorn backend.agents.root_cause.agent:create_app --factory --host 0.0.0.0 --port 8018
+
+  recommendation-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8019:8019"
+    env_file: .env
+    command: uvicorn backend.agents.recommendation.agent:create_app --factory --host 0.0.0.0 --port 8019
+
+  verification-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8020:8020"
+    env_file: .env
+    command: uvicorn backend.agents.verification.agent:create_app --factory --host 0.0.0.0 --port 8020
+
+  report-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8021:8021"
+    env_file: .env
+    command: uvicorn backend.agents.report.agent:create_app --factory --host 0.0.0.0 --port 8021
+
+  conversation-agent:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8022:8022"
+    env_file: .env
+    command: uvicorn backend.agents.conversation.agent:create_app --factory --host 0.0.0.0 --port 8022
+
+  # ==================== Frontend ====================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://gateway:8000/api/v1
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  neo4j_data:
+  ollama_data:

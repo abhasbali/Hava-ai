@@ -1,0 +1,12 @@
+{
+  "name": "root_cause_agent",
+  "version": "1.0.0",
+  "description": "Root cause analysis",
+  "persona": "Manufacturing Quality Engineer",
+  "capabilities": [],
+  "knowledge": [],
+  "memory": [],
+  "context": [],
+  "supported_tasks": [],
+  "tools": []
+}

@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+*.egg-info/
+*.egg
+*.db
+*.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+
+# Pytest, mypy
+.pytest_cache/
+.mypy_cache/
+
+# Coverage
+.coverage
+coverage.xml
+htmlcov/
+
+# VSCode
+.vscode/
+
+# JetBrains
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+# Next.js
+.next/
+out/
+
+# Environment files
+.env
+.env.local
+
+# Docker
+docker-compose.override.yml
+docker-compose.*.yml
+*.log
+
+# macOS
+.DS_Store
+
+# Temporary files
+*~
+*.swp
+
+# Others
+.pytest_cache/
+.cache/

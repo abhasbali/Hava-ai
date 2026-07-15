@@ -1,0 +1,12 @@
+{
+  "name": "cleaning_agent",
+  "version": "1.0.0",
+  "description": "Cleans and preprocesses review text",
+  "persona": "NLP Preprocessing Specialist",
+  "capabilities": [],
+  "knowledge": [],
+  "memory": [],
+  "context": [],
+  "supported_tasks": [],
+  "tools": []
+}

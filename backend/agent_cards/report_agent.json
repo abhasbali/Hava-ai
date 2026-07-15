@@ -1,0 +1,12 @@
+{
+  "name": "report_agent",
+  "version": "1.0.0",
+  "description": "Generates reports and summaries",
+  "persona": "Executive Business Analyst",
+  "capabilities": [],
+  "knowledge": [],
+  "memory": [],
+  "context": [],
+  "supported_tasks": [],
+  "tools": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "conversation_agent",
+  "version": "1.0.0",
+  "description": "PM interaction interface",
+  "persona": "AI Product Analyst",
+  "capabilities": [],
+  "knowledge": [],
+  "memory": [],
+  "context": [],
+  "supported_tasks": [],
+  "tools": []
+}

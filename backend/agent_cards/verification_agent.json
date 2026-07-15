@@ -1,0 +1,12 @@
+{
+  "name": "verification_agent",
+  "version": "1.0.0",
+  "description": "Verifies all claims against evidence",
+  "persona": "Compliance Officer",
+  "capabilities": [],
+  "knowledge": [],
+  "memory": [],
+  "context": [],
+  "supported_tasks": [],
+  "tools": []
+}
